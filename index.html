@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Khám phá sa bàn 3D lòng chảo Mường Thanh và đồi A1."
+    />
+    <title>Sa bàn Điện Biên Phủ</title>
+    <script type="module" src="/src/app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="emblem" aria-hidden="true">◇</span>
+        <div><strong>ĐIỆN BIÊN PHỦ</strong><small>SA BÀN TƯƠNG TÁC</small></div>
+      </div>
+      <span class="edition">MƯỜNG THANH <b>·</b> 1954</span>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <h1>Lòng chảo Mường Thanh</h1>
+          <p>Địa hình, cao điểm và các cụm cứ điểm của chiến dịch năm 1954.</p>
+        </div>
+        <button id="home" class="compact" disabled>Tổng quan</button>
+      </div>
+      <div class="layout">
+        <section id="viewport" aria-label="Sa bàn địa hình 3D">
+          <div class="corner map-label">
+            <i></i><span id="map-mode">TOÀN CẢNH · CAO ĐỘ ×2,2</span>
+          </div>
+          <div class="corner compass" aria-label="Hướng Bắc">
+            <span>B</span
+            ><svg width="29" height="32" viewBox="0 0 30 32" aria-hidden="true">
+              <path
+                d="M15 2 4 28l11-6 11 6Z"
+                fill="none"
+                stroke="currentColor"
+              />
+              <path d="M15 2 4 28l11-6Z" fill="currentColor" />
+            </svg>
+          </div>
+          <div id="extra-pins" aria-label="Các điểm trên sa bàn"></div>
+          <button id="marker" class="pin" hidden>
+            <i aria-hidden="true">◆</i> Đồi A1
+          </button>
+          <p id="status" class="status" role="status">
+            Đang tải địa hình Mường Thanh…
+          </p>
+          <div class="ground-tools" aria-label="Điều khiển bản đồ">
+            <button id="zoom-in" title="Phóng to" aria-label="Phóng to">
+              +</button
+            ><button id="zoom-out" title="Thu nhỏ" aria-label="Thu nhỏ">
+              −
+            </button>
+          </div>
+          <div class="view-help">
+            Kéo để xoay <span>·</span> Cuộn để thu phóng
+          </div>
+        </section>
+        <aside aria-label="Thông tin địa điểm">
+          <div class="feature">
+            <div class="feature-label">
+              <span></span> ĐỊA ĐIỂM CÓ THỂ KHÁM PHÁ
+            </div>
+            <h2 id="feature-name">Đồi A1</h2>
+            <div class="detail-links">
+              <button id="visit-hill" class="compact" disabled>
+                Đồi Độc Lập
+              </button>
+              <button id="visit-airport" class="compact" disabled>
+                Sân bay Mường Thanh
+              </button>
+            </div>
+            <p id="hint">
+              Chọn điểm A1 để bay xuống khu vực chiến hào, hầm và mái tôn trên
+              đồi.
+            </p>
+            <button id="visit" disabled>Khám phá đồi A1</button>
+            <div id="view-picker" hidden>
+              <span>GÓC NHÌN</span>
+              <div class="preset-grid">
+                <button data-view="10">Chiến hào</button
+                ><button data-view="02">Cửa hầm</button
+                ><button data-view="04">Mái tôn</button
+                ><button data-view="11">Sườn đồi</button>
+              </div>
+            </div>
+            <div id="hill-picker" hidden>
+              <span>GÓC NHÌN ĐỒI ĐỘC LẬP</span>
+              <div class="preset-grid">
+                <button data-view="01">Bờ hào</button
+                ><button data-view="02">Lòng hào</button
+                ><button data-view="03">Từ trên cao</button
+                ><button data-view="04">Cửa hầm</button>
+              </div>
+            </div>
+            <div id="airport-picker" hidden>
+              <span>GÓC NHÌN SÂN BAY</span>
+              <div class="preset-grid">
+                <button data-view="01">Toàn sân</button
+                ><button data-view="02">Cận Dakota</button
+                ><button data-view="03">Đường băng</button
+                ><button data-view="04">Kho ven sân</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="guide gazetteer" aria-label="Danh mục địa điểm">
+            <h3>Địa điểm chiến dịch</h3>
+            <select id="sector" aria-label="Phân khu">
+              <option value="">Tất cả phân khu</option>
+              <option>Bắc</option>
+              <option>Đông</option>
+              <option>Tây</option>
+              <option>Trung tâm</option>
+              <option>Nam</option>
+              <option>Vành núi</option>
+            </select>
+            <input
+              type="search"
+              id="place-search"
+              placeholder="Tìm theo tên Việt hoặc Pháp"
+              aria-label="Tìm địa điểm"
+            />
+            <div id="place-list" class="place-list"></div>
+            <div class="place-card">
+              <h4 id="place-name">Đồi A1</h4>
+              <p id="place-facts"></p>
+              <p id="place-note">
+                Chọn một điểm trên bản đồ hoặc trong danh mục.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <footer>
+        <span id="elevation-credit">CAO ĐỘ THAM CHIẾU <b>DEM hiện đại</b></span
+        ><span>CAO ĐỘ <b>Copernicus DEM · SRTM</b></span
+        ><span>THAM CHIẾU SÔNG <b>© OpenStreetMap contributors</b></span>
+      </footer>
+    </main>
+  </body>
+</html>
